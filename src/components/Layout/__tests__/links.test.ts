@@ -8,23 +8,17 @@ jest.mock('../../../constants/migration', () => ({
 }));
 jest.mock('../../../app', () => ({
   PAGES_PATHS: {
-    BRIDGE: 'bridge',
     DASHBOARD: 'dashboard',
     MIGRATION: 'migration',
     NABLA_BACKSTOP_POOLS: 'nabla/backstop-pools',
     NABLA_SWAP: 'nabla/swap',
     NABLA_SWAP_POOLS: 'nabla/swap-pools',
     STAKING: 'staking',
-    TRANSACTIONS: 'transactions',
   },
-  PATHS: { FUND_WALLET: 'fund-wallet', NABLA: 'nabla', SPACEWALK: 'spacewalk' },
+  PATHS: { FUND_WALLET: 'fund-wallet', NABLA: 'nabla' },
 }));
 jest.mock('../../../config', () => ({ config: { faucetPage: '' } }));
 jest.mock('../../../config/apps/nabla', () => ({ nablaConfig: { tenants: [] } }));
-jest.mock('../spacewalkAnimation', () => ({
-  getSpacewalkInterpolation: () => null,
-  getSpacewalkText: () => 'Spacewalk',
-}));
 
 const migrationEntry = (tenant: TenantName) => createLinks(tenant).find((item) => item.title === 'Migrate to Base');
 
