@@ -13,7 +13,6 @@ import { config } from '../../config';
 import { getConfiguredMigrationTarget } from '../../constants/migration';
 import { nablaConfig } from '../../config/apps/nabla';
 import { TenantName } from '../../models/Tenant';
-import { getSpacewalkInterpolation, getSpacewalkText } from './spacewalkAnimation';
 import { PAGES_PATHS, PATHS } from '../../app';
 import { CSSProperties } from 'react';
 
@@ -77,25 +76,6 @@ export function createLinks(tenantName: TenantName): LinkItem[] {
     },
     prefix: <SwapIcon className="p-1" />,
     suffix: <ExternalIcon className="ml-auto h-5 w-3" />,
-  };
-
-  const spacewalkLinkItem: LinkItem = {
-    link: `/${PATHS.SPACEWALK}`,
-    title: getSpacewalkText(tenantName),
-    props: {
-      className: ({ isActive } = {}) => (isActive ? 'active' : tenantName === TenantName.Pendulum ? 'active' : ''),
-    },
-    prefix: getSpacewalkInterpolation(tenantName),
-    submenu: [
-      {
-        link: `./${PAGES_PATHS.BRIDGE}`,
-        title: 'Bridge',
-      },
-      {
-        link: `./${PAGES_PATHS.TRANSACTIONS}`,
-        title: 'Transactions',
-      },
-    ],
   };
 
   const nablaLinkItem: LinkItem = {
@@ -166,7 +146,6 @@ export function createLinks(tenantName: TenantName): LinkItem[] {
   return [
     dashboardLinkItem,
     zenlinkAmmLinkItem,
-    spacewalkLinkItem,
     nablaLinkItem,
     stakingLinkItem,
     migrationLinkItem,

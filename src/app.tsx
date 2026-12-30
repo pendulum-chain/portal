@@ -13,8 +13,6 @@ export enum PATHS {
   DASHBOARD = 'dashboard',
   GAS = 'gas',
   SPACEWALK = 'spacewalk',
-  BRIDGE = 'bridge',
-  TRANSACTIONS = 'transactions',
   NABLA = 'nabla',
   NABLA_SWAP = 'swap',
   NABLA_SWAP_POOLS = 'swap-pools',
@@ -27,8 +25,6 @@ export enum PATHS {
 export const PAGES_PATHS = {
   DASHBOARD: PATHS.DASHBOARD,
   GAS: PATHS.GAS,
-  BRIDGE: `${PATHS.SPACEWALK}/${PATHS.BRIDGE}`,
-  TRANSACTIONS: `${PATHS.SPACEWALK}/${PATHS.TRANSACTIONS}`,
   NABLA: PATHS.NABLA,
   NABLA_SWAP: `${PATHS.NABLA}/${PATHS.NABLA_SWAP}`,
   NABLA_SWAP_POOLS: `${PATHS.NABLA}/${PATHS.NABLA_SWAP_POOLS}`,
@@ -49,8 +45,6 @@ const loadPage = (path: string) => (
 
 const Dashboard = loadPage(PAGES_PATHS.DASHBOARD);
 const Gas = loadPage(PAGES_PATHS.GAS);
-const Bridge = loadPage(PAGES_PATHS.BRIDGE);
-const TransactionsPage = loadPage(PAGES_PATHS.TRANSACTIONS);
 const Staking = loadPage(PAGES_PATHS.STAKING);
 const NablaPage = loadPage(PAGES_PATHS.NABLA);
 const SwapPage = loadPage(PAGES_PATHS.NABLA_SWAP);
@@ -68,10 +62,8 @@ export function App() {
           <Route index element={<Navigate to={PATHS.DASHBOARD} replace />} />
           <Route path={PATHS.DASHBOARD} element={Dashboard} />
           <Route path={PATHS.GAS} element={Gas} />
-          <Route path={PATHS.SPACEWALK}>
-            <Route path={PATHS.BRIDGE} element={Bridge} />
-            <Route path={PATHS.TRANSACTIONS} element={TransactionsPage} />
-          </Route>
+          {/* The Spacewalk bridge is retired. Old links to its pages lead to the dashboard. */}
+          <Route path={`${PATHS.SPACEWALK}/*`} element={<Navigate to={`../${PATHS.DASHBOARD}`} replace />} />
           <Route path={PATHS.NABLA} Component={() => <AppsProvider app="nabla" />}>
             <Route path="" element={NablaPage} />
             <Route path={PATHS.NABLA_SWAP} element={SwapPage} />
